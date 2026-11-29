@@ -1,0 +1,9 @@
+<! -- IMG -->
+<!DOCTYPE html>
+<head>
+<title>Image</title>
+</head>
+<body>
+<img src="https://i.pinimg.com/originals/49/26/52/492652d5649bb403be09e0ea3d04fbe7.gif" alt="" width="300">
+</body>
+</html>
