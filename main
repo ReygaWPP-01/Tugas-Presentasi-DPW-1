@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Jenis-Jenis Kecerdasan Buatan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --w: #ffffff;
+        --k: #000000;
+        --g: #555555;
+        box-sizing: border-box;
+        color-scheme: light;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        background: var(--w);
+        color: var(--k);
+        font:
+          400 16px/1.65 "Space Grotesk",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul {
+        margin: 0;
+      }
+      :focus-visible {
+        outline: 3px solid var(--k);
+        outline-offset: 3px;
+      }
+
+      /* Hero */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        align-items: center;
+        padding: 72px 0 56px;
+        border-bottom: 2px solid var(--k);
+      }
+      .hero h1 {
+        font-size: clamp(2.2rem, 5vw, 3.6rem);
+        line-height: 1.08;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .hero p {
+        margin-top: 20px;
+        max-width: 46ch;
+        color: var(--g);
+        font-size: 1.075rem;
+      }
+      .btn {
+        display: inline-block;
+        margin-top: 28px;
+        padding: 12px 22px;
+        border: 2px solid var(--k);
+        background: var(--k);
+        color: var(--w);
+        font:
+          500 1rem "Space Grotesk",
+          system-ui,
+          sans-serif;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .btn:hover {
+        background: var(--w);
+        color: var(--k);
+      }
+      .circuit {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .circuit .net {
+        fill: none;
+        stroke: var(--k);
+        stroke-width: 1.5;
+        stroke-linejoin: round;
+      }
+      .circuit use.flow {
+        stroke-width: 3.5;
+        stroke-dasharray: 8 92;
+        stroke-dashoffset: 0;
+        animation: flow 3.2s linear infinite;
+      }
+      .circuit .chip {
+        fill: var(--w);
+        stroke: var(--k);
+        stroke-width: 2.5;
+      }
+      .circuit .node {
+        fill: var(--w);
+        stroke: var(--k);
+        stroke-width: 2;
+      }
+      .circuit .part {
+        fill: var(--w);
+        stroke: var(--k);
+        stroke-width: 1.5;
+      }
+      .circuit text {
+        font:
+          700 30px "Space Grotesk",
+          system-ui,
+          sans-serif;
+        fill: var(--k);
+      }
+      @keyframes flow {
+        from {
+          stroke-dashoffset: 0;
+        }
+        to {
+          stroke-dashoffset: -100;
+        }
+      }
+
+      /* Section */
+      section {
+        padding: 64px 0;
+      }
+      .head h2 {
+        font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+        line-height: 1.15;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .head p {
+        margin-top: 12px;
+        max-width: 62ch;
+        color: var(--g);
+      }
+
+      .tabs {
+        display: flex;
+        margin-top: 32px;
+        border: 2px solid var(--k);
+        width: fit-content;
+        max-width: 100%;
+      }
+      .tabs button {
+        padding: 10px 20px;
+        border: 0;
+        background: var(--w);
+        color: var(--k);
+        font:
+          500 0.95rem "Space Grotesk",
+          system-ui,
+          sans-serif;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .tabs button + button {
+        border-left: 2px solid var(--k);
+      }
+      .tabs button[aria-selected="true"] {
+        background: var(--k);
+        color: var(--w);
+      }
+      .basis {
+        margin-top: 16px;
+        color: var(--g);
+        min-height: 3.3em;
+        max-width: 70ch;
+      }
+
+      /* Rail */
+      .rail {
+        position: relative;
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        gap: 8px;
+        margin: 28px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .rail::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 15px;
+        border-top: 2px solid var(--k);
+      }
+      .rail button {
+        position: relative;
+        display: block;
+        width: 100%;
+        padding: 0 4px;
+        border: 0;
+        background: none;
+        color: var(--k);
+        font: inherit;
+        text-align: center;
+        cursor: pointer;
+      }
+      .dot {
+        display: block;
+        width: 30px;
+        height: 30px;
+        margin: 0 auto 10px;
+        border: 2px solid var(--k);
+        background: var(--w);
+        transition:
+          background 0.2s,
+          transform 0.2s;
+        position: relative;
+      }
+      .dot::after {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        background: var(--k);
+        transform: scale(0);
+        transition: transform 0.2s;
+      }
+      .rail button:hover .dot {
+        transform: rotate(45deg);
+      }
+      .rail button[aria-pressed="true"] .dot {
+        background: var(--k);
+      }
+      .rail button[aria-pressed="true"] .dot::after {
+        background: var(--w);
+        transform: scale(1);
+      }
+      .rail b {
+        display: block;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+      .rail small {
+        display: block;
+        margin-top: 2px;
+        color: var(--g);
+        font-size: 0.82rem;
+        line-height: 1.3;
+      }
+
+      /* Detail */
+      .detail {
+        margin-top: 28px;
+        border: 2px solid var(--k);
+        padding: 32px;
+      }
+      .detail.swap {
+        animation: swap 0.3s ease-out;
+      }
+      @keyframes swap {
+        from {
+          opacity: 0.2;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .top h3 {
+        font-size: 1.6rem;
+        line-height: 1.2;
+        font-weight: 700;
+      }
+      .tag {
+        padding: 3px 12px;
+        border: 2px solid var(--k);
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+      .tag.on {
+        background: var(--k);
+        color: var(--w);
+      }
+      .def {
+        margin-top: 14px;
+        max-width: 68ch;
+      }
+      .label {
+        margin-top: 28px;
+        font-size: 1rem;
+        font-weight: 700;
+      }
+      .ex {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+        padding: 0;
+        list-style: none;
+      }
+      .ex li {
+        padding: 4px 12px;
+        border: 1.5px solid var(--k);
+        font-size: 0.95rem;
+      }
+      .note {
+        margin-top: 10px;
+        color: var(--g);
+      }
+      .pc {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        margin-top: 32px;
+        padding-top: 28px;
+        border-top: 2px solid var(--k);
+      }
+      .pc h4 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 12px;
+        font-size: 1rem;
+        font-weight: 700;
+      }
+      .sym {
+        display: inline-grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        border: 2px solid var(--k);
+        font-size: 1rem;
+        line-height: 1;
+      }
+      .pro .sym {
+        background: var(--k);
+        color: var(--w);
+      }
+      .pc ul {
+        padding: 0;
+        list-style: none;
+      }
+      .pc li {
+        padding: 8px 0 8px 16px;
+        border-left: 2px solid var(--k);
+        margin-bottom: 8px;
+      }
+      .pro li {
+        border-left-width: 5px;
+      }
+
+      footer {
+        padding: 28px 0 40px;
+        border-top: 2px solid var(--k);
+        color: var(--g);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 760px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 48px 0 40px;
+        }
+        .circuit {
+          max-width: 420px;
+          margin: 0 auto;
+        }
+        .rail {
+          grid-auto-flow: row;
+          grid-auto-columns: auto;
+          gap: 0;
+        }
+        .rail::before {
+          left: 14px;
+          right: auto;
+          top: 0;
+          bottom: 0;
+          border-top: 0;
+          border-left: 2px solid var(--k);
+        }
+        .rail button {
+          display: flex;
+          gap: 14px;
+          align-items: flex-start;
+          text-align: left;
+          padding: 8px 0;
+        }
+        .dot {
+          margin: 0;
+          flex: none;
+        }
+        .pc {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .detail {
+          padding: 22px;
+        }
+        section {
+          padding: 48px 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap">
+      <div class="hero">
+        <div>
+          <h1>Jenis-Jenis Kecerdasan Buatan</h1>
+          <p>
+            Kecerdasan buatan (<i>artificial intelligence</i>, AI) adalah sistem
+            komputer yang mampu mengerjakan tugas yang lazimnya memerlukan
+            kecerdasan manusia, seperti mengenali pola, mengambil keputusan, dan
+            memahami bahasa.
+          </p>
+          <a class="btn" href="#jenis">Pelajari jenisnya</a>
+        </div>
+        <svg
+          class="circuit"
+          viewBox="0 0 520 360"
+          role="img"
+          aria-label="Ilustrasi vektor sirkuit: sebuah cip berlabel AI yang terhubung ke delapan titik melalui jalur listrik"
+        >
+          <defs>
+            <g id="net" class="net">
+              <path pathLength="100" d="M190 150H120V90H60" />
+              <path pathLength="100" d="M190 180H40" />
+              <path pathLength="100" d="M190 210H120V270H60" />
+              <path pathLength="100" d="M330 150H400V90H460" />
+              <path pathLength="100" d="M330 180H480" />
+              <path pathLength="100" d="M330 210H400V270H460" />
+              <path pathLength="100" d="M235 130V50H300" />
+              <path pathLength="100" d="M285 230V310H200" />
+            </g>
+          </defs>
+          <use href="#net" class="net" />
+          <use href="#net" class="net flow" />
+          <rect class="part" x="86" y="173" width="26" height="14" />
+          <rect class="part" x="408" y="173" width="26" height="14" />
+          <rect class="chip" x="190" y="130" width="140" height="100" />
+          <g stroke="#000" stroke-width="2.5">
+            <path
+              d="M190 150h-12M190 180h-12M190 210h-12M330 150h12M330 180h12M330 210h12M235 130v-12M260 130v-12M285 130v-12M235 230v12M260 230v12M285 230v12"
+            />
+          </g>
+          <rect
+            x="204"
+            y="144"
+            width="112"
+            height="72"
+            fill="none"
+            stroke="#000"
+            stroke-width="1"
+          />
+          <text x="260" y="190" text-anchor="middle">AI</text>
+          <circle class="node" cx="60" cy="90" r="6" />
+          <circle class="node" cx="40" cy="180" r="6" />
+          <circle class="node" cx="60" cy="270" r="6" />
+          <circle class="node" cx="460" cy="90" r="6" />
+          <circle class="node" cx="480" cy="180" r="6" />
+          <circle class="node" cx="460" cy="270" r="6" />
+          <circle class="node" cx="300" cy="50" r="6" />
+          <circle class="node" cx="200" cy="310" r="6" />
+        </svg>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section id="jenis" aria-labelledby="jt">
+        <div class="head">
+          <h2 id="jt">Klasifikasi jenis AI</h2>
+          <p>
+            AI umumnya dikelompokkan dengan dua sudut pandang. Pilih sudut
+            pandang, lalu pilih jenis untuk melihat penjelasan, contoh,
+            kelebihan, dan kekurangannya.
+          </p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Sudut pandang klasifikasi">
+          <button
+            role="tab"
+            id="tab-cap"
+            aria-selected="true"
+            aria-controls="panel"
+            data-view="cap"
+          >
+            Berdasarkan kemampuan
+          </button>
+          <button
+            role="tab"
+            id="tab-fun"
+            aria-selected="false"
+            aria-controls="panel"
+            data-view="fun"
+            tabindex="-1"
+          >
+            Berdasarkan fungsi
+          </button>
+        </div>
+        <p class="basis" id="basis"></p>
+        <ul class="rail" id="rail" aria-label="Daftar jenis AI"></ul>
+        <div class="detail" id="panel" role="tabpanel" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      Klasifikasi ini merupakan kerangka konseptual yang lazim digunakan. Batas
+      antarkategori tidak selalu tegas, dan jenis yang bersifat teoretis belum
+      terwujud pada saat ini.
+    </footer>
+
+    <script>
+      "use strict";
+      const DATA = {
+        cap: {
+          basis:
+            "Dikelompokkan menurut cakupan kemampuan: seberapa luas sistem dapat mengerjakan tugas dibandingkan dengan manusia.",
+          items: [
+            {
+              name: "AI Sempit",
+              short: "Artificial Narrow Intelligence (ANI)",
+              status: "Digunakan saat ini",
+              on: true,
+              def: "Sistem yang dirancang untuk satu tugas atau satu bidang tertentu. Seluruh AI yang digunakan secara luas saat ini termasuk jenis ini.",
+              ex: [
+                "Asisten suara",
+                "Rekomendasi video dan produk",
+                "Pengenalan wajah",
+                "Penerjemah otomatis",
+                "Chatbot berbasis model bahasa",
+              ],
+              pro: [
+                "Sangat akurat dan cepat pada tugas yang dilatihkan",
+                "Bekerja konsisten tanpa lelah",
+                "Efisien setelah proses pelatihan selesai",
+              ],
+              con: [
+                "Tidak dapat memindahkan kemampuan ke bidang lain",
+                "Bergantung pada kualitas dan jumlah data latih",
+                "Dapat keliru atau bias mengikuti data latihnya",
+              ],
+            },
+            {
+              name: "AI Umum",
+              short: "Artificial General Intelligence (AGI)",
+              status: "Teoretis",
+              on: false,
+              def: "Sistem yang kemampuannya setara dengan manusia pada beragam bidang, serta mampu mempelajari tugas baru tanpa dirancang khusus untuknya.",
+              ex: [],
+              note: "Belum ada sistem yang memenuhi definisi ini. AGI masih menjadi sasaran penelitian.",
+              pro: [
+                "Dapat belajar dan bernalar lintas bidang",
+                "Dapat menyelesaikan masalah baru tanpa pelatihan ulang",
+              ],
+              con: [
+                "Belum terwujud dan belum ada kesepakatan cara mengukurnya",
+                "Menimbulkan risiko keselamatan dan pengendalian",
+                "Berpotensi mengubah pasar kerja secara luas",
+              ],
+            },
+            {
+              name: "AI Super",
+              short: "Artificial Super Intelligence (ASI)",
+              status: "Teoretis",
+              on: false,
+              def: "Sistem hipotetis yang kemampuannya melampaui manusia pada hampir semua bidang, termasuk penalaran, kreativitas, dan pengambilan keputusan.",
+              ex: [],
+              note: "Belum ada. ASI hanya berupa konsep dalam kajian dan diskusi tentang masa depan AI.",
+              pro: [
+                "Berpotensi mempercepat riset ilmiah dan penemuan",
+                "Berpotensi menyelesaikan masalah yang kompleks",
+              ],
+              con: [
+                "Sulit dikendalikan dan diawasi oleh manusia",
+                "Selaras tidaknya tujuan sistem dengan nilai manusia belum terjamin",
+                "Dampak sosial dan etisnya belum dapat diprediksi",
+              ],
+            },
+          ],
+        },
+        fun: {
+          basis:
+            "Dikelompokkan menurut cara kerja: apakah sistem menyimpan memori, memahami manusia, atau memiliki kesadaran diri.",
+          items: [
+            {
+              name: "Mesin Reaktif",
+              short: "Reactive machines",
+              status: "Digunakan saat ini",
+              on: true,
+              def: "Sistem yang hanya merespons masukan saat ini. Sistem tidak menyimpan memori dan tidak belajar dari pengalaman sebelumnya.",
+              ex: [
+                "Deep Blue (catur, IBM)",
+                "Filter spam berbasis aturan",
+                "Sistem rekomendasi sederhana",
+              ],
+              pro: [
+                "Cepat dan hasilnya dapat diprediksi",
+                "Sederhana untuk dirancang dan diuji",
+              ],
+              con: [
+                "Tidak belajar dari pengalaman",
+                "Tidak mampu beradaptasi pada situasi baru",
+              ],
+            },
+            {
+              name: "Memori Terbatas",
+              short: "Limited memory",
+              status: "Digunakan saat ini",
+              on: true,
+              def: "Sistem yang memanfaatkan data masa lalu, baik dari proses pelatihan maupun pengamatan jangka pendek, untuk mengambil keputusan.",
+              ex: [
+                "Kendaraan otonom",
+                "Chatbot berbasis model bahasa",
+                "Sistem deteksi penipuan",
+                "Asisten suara",
+              ],
+              pro: [
+                "Dapat beradaptasi dan meningkat seiring data",
+                "Mampu mengambil keputusan berdasarkan konteks",
+              ],
+              con: [
+                "Memori bersifat sementara, bukan pengalaman jangka panjang",
+                "Memerlukan data dan daya komputasi yang besar",
+                "Dapat mewarisi bias dari data latih",
+              ],
+            },
+            {
+              name: "Teori Pikiran",
+              short: "Theory of mind",
+              status: "Tahap riset",
+              on: false,
+              def: "Sistem yang mampu memahami emosi, keyakinan, dan niat manusia, lalu menyesuaikan responsnya.",
+              ex: [],
+              note: "Belum ada sistem yang matang. Penelitian berlangsung antara lain pada komputasi afektif dan robot sosial.",
+              pro: [
+                "Interaksi manusia dan mesin menjadi lebih alami",
+                "Bermanfaat bagi pendidikan dan pendampingan",
+              ],
+              con: [
+                "Emosi dan niat manusia sulit dimodelkan",
+                "Menimbulkan isu privasi dan manipulasi",
+              ],
+            },
+            {
+              name: "Kesadaran Diri",
+              short: "Self-awareness",
+              status: "Teoretis",
+              on: false,
+              def: "Sistem hipotetis yang memiliki kesadaran tentang keberadaan dan kondisi dirinya sendiri.",
+              ex: [],
+              note: "Belum ada. Para ahli belum sepakat tentang definisi kesadaran maupun cara mengujinya pada mesin.",
+              pro: ["Berpotensi menilai dan memperbaiki dirinya sendiri"],
+              con: [
+                "Belum terbukti dapat diwujudkan",
+                "Menimbulkan persoalan etika tentang status dan hak mesin",
+              ],
+            },
+          ],
+        },
+      };
+
+      const $ = (s) => document.querySelector(s);
+      const rail = $("#rail"),
+        panel = $("#panel"),
+        basis = $("#basis");
+      let view = "cap",
+        idx = 0;
+
+      const esc = (t) =>
+        t.replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const list = (a) => a.map((t) => `<li>${esc(t)}</li>`).join("");
+
+      function renderRail() {
+        const set = DATA[view];
+        basis.textContent = set.basis;
+        rail.innerHTML = set.items
+          .map(
+            (it, i) =>
+              `<li><button type="button" data-i="${i}" aria-pressed="${i === idx}"><span class="dot"></span><span><b>${esc(it.name)}</b><small>${esc(it.short)}</small></span></button></li>`,
+          )
+          .join("");
+      }
+
+      function renderDetail(animate) {
+        const it = DATA[view].items[idx];
+        const examples = it.ex.length
+          ? `<ul class="ex">${list(it.ex)}</ul>`
+          : `<p class="note">${esc(it.note)}</p>`;
+        panel.innerHTML = `
+  <div class="top"><h3>${esc(it.name)}</h3><span class="tag${it.on ? " on" : ""}">${esc(it.status)}</span></div>
+  <p class="def">${esc(it.def)}</p>
+  <p class="label">Contoh</p>${examples}
+  <div class="pc">
+   <div class="pro"><h4><span class="sym" aria-hidden="true">+</span>Kelebihan</h4><ul>${list(it.pro)}</ul></div>
+   <div class="con"><h4><span class="sym" aria-hidden="true">&minus;</span>Kekurangan</h4><ul>${list(it.con)}</ul></div>
+  </div>`;
+        panel.setAttribute("aria-labelledby", "tab-" + view);
+        if (animate) {
+          panel.classList.remove("swap");
+          void panel.offsetWidth;
+          panel.classList.add("swap");
+        }
+      }
+
+      rail.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-i]");
+        if (!b) return;
+        idx = +b.dataset.i;
+        rail
+          .querySelectorAll("button")
+          .forEach((x) => x.setAttribute("aria-pressed", x === b));
+        renderDetail(true);
+      });
+
+      const tabs = [...document.querySelectorAll(".tabs button")];
+      function selectTab(t) {
+        tabs.forEach((x) => {
+          const on = x === t;
+          x.setAttribute("aria-selected", on);
+          x.tabIndex = on ? 0 : -1;
+        });
+        view = t.dataset.view;
+        idx = 0;
+        renderRail();
+        renderDetail(true);
+      }
+      tabs.forEach((t, i) => {
+        t.addEventListener("click", () => selectTab(t));
+        t.addEventListener("keydown", (e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          const n =
+            tabs[
+              (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length
+            ];
+          n.focus();
+          selectTab(n);
+        });
+      });
+
+      renderRail();
+      renderDetail(false);
+    </script>
+  </body>
+</html>

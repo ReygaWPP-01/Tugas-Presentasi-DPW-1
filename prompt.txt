@@ -1,0 +1,23 @@
+Sebagai web developer kelas atas (SSS), Anda diperintahkan untuk membuat website informasi interaktif. Tugas Anda adalah membuat kode HTML5, CSSv2, 2.1, 3, dan JavaScriptES2025.
+Dengan konsep:
+<br>
+* Jenis-jenis AI dan contohnya;
+* Kelebihan dan kekurangan dari mereka;
+* Interaktif, sertakan ilustrasi vektor sirkuit sederhana;
+* Latar belakang putih (#ffffff);
+* Elemen hitam (#000000);
+* Futuristik, sederhana, namun berbobot.
+<br>
+Kriteria website harus berupa: 
+<br>
+* Sederhana;
+* profesional;
+* rapi;
+* memiliki konsep yang logis;
+* tidak berlebihan dalam menambahkan elemen;
+* hanya tambahkan informasi yang seharusnya disampaikan;
+* jangan tambahkan informasi yang tidak relevan;
+* jangan tambahkan informasi yang berada di luar konteks artifisial intelejensi;
+* teknis, namun mudah dimengerti bagi orang awam;
+* menarik secara visual dan informasi;
+* menggunakan pemilihan kata yang tepat, baku, profesional.
